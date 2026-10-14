@@ -1,0 +1,1072 @@
+\documentclass[12pt,UTF8,fontset=none]{ctexart}
+\usepackage{fontspec}
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{Heiti SC}
+\setCJKmonofont{Songti SC}
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+
+% ---- 排版参数 ----
+\linespread{1.28}\selectfont
+\setlength{\parskip}{3.2pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{2em}      % 抑制 Overfull \hbox
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt,belowskip=2pt}
+\captionsetup[table]{skip=4pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\ctexset{
+  section/format   = \Large\bfseries\raggedright,
+  section/beforeskip = 16pt plus 3pt minus 2pt,
+  section/afterskip  = 9pt plus 2pt minus 1pt,
+  subsection/format  = \large\bfseries\raggedright,
+  subsection/beforeskip = 12pt plus 2pt minus 1pt,
+  subsection/afterskip  = 7pt plus 1pt minus 1pt,
+  paragraph/afterskip = 0.6em,
+}
+
+\definecolor{codebg}{HTML}{F7F8FA}
+\definecolor{codekw}{HTML}{2E6F8E}
+\definecolor{codecm}{HTML}{6A7480}
+\definecolor{codestr}{HTML}{2F7F6F}
+\definecolor{codenum}{HTML}{A9B2BD}
+% 代码清单：中文注释不使用斜体（CJK 无真斜体，会退化为伪斜体）；
+% 并为等宽拉丁字体缺失的符号提供替换，避免 Missing character。
+\lstset{
+  basicstyle=\ttfamily\scriptsize\linespread{1.05}\CJKfamily{\CJKrmdefault}\selectfont,
+  backgroundcolor=\color{codebg},
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecm},
+  stringstyle=\color{codestr},
+  breaklines=true, breakatwhitespace=false,
+  breakindent=14pt, postbreak=\mbox{\textcolor{codecm}{$\hookrightarrow$}\space},
+  showstringspaces=false, frame=none, aboveskip=8pt, belowskip=8pt,
+  numbers=left, numberstyle=\tiny\color{codenum}, numbersep=7pt, stepnumber=1,
+  xleftmargin=17pt, framexleftmargin=17pt, framexrightmargin=2pt,
+  columns=fullflexible, keepspaces=true,
+  extendedchars=false,
+  literate=
+    {≈}{{$\approx$}}1 {×}{{$\times$}}1 {Σ}{{$\Sigma$}}1
+    {→}{{$\rightarrow$}}1 {·}{{$\cdot$}}1 {–}{{--}}1 {—}{{---}}1
+    {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {∈}{{$\in$}}1 {α}{{$\alpha$}}1
+    {β}{{$\beta$}}1 {η}{{$\eta$}}1 {λ}{{$\lambda$}}1 {μ}{{$\mu$}}1
+    {ν}{{$\nu$}}1 {κ}{{$\kappa$}}1 {Δ}{{$\Delta$}}1 {^}{{\textasciicircum}}1
+}
+
+% 中文定理正文使用正体：amsthm 的 plain 样式会把正文设为斜体，
+% 而中文无真斜体，会触发 Font shape 告警并退化为伪斜体。
+\theoremstyle{definition}
+% “证明”二字改为黑体正体（amsthm 原用 \itshape，中文无真斜体）
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par
+  \pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep\bfseries #1\@addpunct{.}]\ignorespaces
+}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+% GB/T 7714 顺序编码制：引文序号作上标
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
+
+\newtheorem{lemma}{引理}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
+\newtheorem{assumption}{假设}
+
+\pagestyle{plain}
+
+\title{\vspace{-1.6cm}\bfseries 基于两阶段随机规划的微网购电调控策略}
+\date{}
+\author{}
+
+\begin{document}
+\maketitle
+\vspace{-2.2cm}
+
+%============================================================ 摘要
+\begin{center}\textbf{\large 摘\quad 要}\end{center}
+{\small\setlength{\parskip}{1pt}
+
+本文研究含光伏与储能的微网向外部电网购电的调控问题。核心矛盾在于：购电计划须在信息不完全的 0:00 制定，而供电缺口要以 5 倍电价紧急补足。全文以“信息与灵活性的价值”为主线，把四问统一为同一日调度线性规划在不同信息结构下的实例。
+
+针对问题一，本文建立以购电量、充放电量、储电量为决策变量的\textbf{确定性线性规划模型}，并考虑功率平衡、储能容量、充放电功率及首尾储电量相等等约束。利用储能在低电价时段充电、高电价时段放电，实现光伏能源的充分利用与购电成本削减。按题面附录 1 取首尾储电量 6000 kWh，优化后日费用由无储能基准 48052.05 元降至 \textbf{35126.95 元}，降低 26.90\%，验证了所建模型的有效性。由于题面附录 1 所给的储能初值 6000 kWh 绑定于 2025 年 1 月 1 日 0:00，而问题一中无具体日期，如果假定首尾储电量为未知量，本文通过计算得到最优首尾储电量为 8550 kWh，可再省 8.35 元。
+
+针对问题二，首先分析负载与光伏的时序特征。结果表明，负载具有显著的周周期性：周五、周六日均负载约为 78.4 MWh，其余五天约为 124.0 MWh，滞后 7 天自相关系数达 0.998；光伏发电则未表现出明显周周期。基于此，对负载采用按星期几分组的指数加权方法进行预测，对光伏采用短窗口指数加权方法预测。分割验证结果显示，两者日总电量绝对误差分别为 1878 kWh 和 1643 kWh，较 28 日滑动平均分别降低 90\% 和 61\%。在此之上建立\textbf{两阶段随机规划}：一阶段定各情景共用的计划购电量，二阶段按情景调度储能并紧急购电，情景通过在点预测基础上重采样历史整日残差生成。实时执行阶段采用因果贪心追索策略，在单时段内储能放电优先于紧急购电，其总成本较事后最优追索高 2.32\%。比较期（2025.2.1--12.31）内总费用为 \textbf{14 158 952 元}，较朴素策略降低 15.91\%，距完全信息下界 15.81\%。
+
+针对问题三，依据分段线性结算成本推导出最优调度的\textbf{“不调整带”}：仅当能量边际价值超出 $[0.5p_t,1.5p_t]$ 时，调整才具有经济性。经三种时间对齐口径检验，确定附件 3 的“预报 $k$ 小时”为时刻点预报，在该口径下 12:00 预报的 MAE 为 34 kW，而区间均值口径下为 263 kW。进一步比较官方光伏预报与历史外推的精度，按不同发布时刻确定融合权重，并利用日内已观测负荷偏差修正后续预测，使 6:00 时剩余负荷累计偏差的 MAE 由 1514 kWh 降至 688 kWh。在此基础上建立\textbf{滚动调整模型}，逐步增加 6:00、12:00 和 18:00 调整后，累计节省率分别达到 1.62\%、1.83\% 和 2.40\%，其中 6:00 一次调整即可获得全部滚动调整收益的 67.5\%。消融分析进一步表明，73\% 的收益来自状态闭环重优化本身，官方光伏预报具有 0.56\% 的纯边际经济价值，说明\textbf{其他时刻的预报值得引入}。最终，比较期总费用为 13 536 754 元。
+
+针对问题四，在波动电价下重新求解问题二、三。附件 4 全年电价均值与附件 1 相同（0.7662 元/kWh），比较期内其均价甚至略低，但购电费用仍明显上升。归因分析表明，电价与净负载的相关系数由 0.076 升至 0.262，使无储能基准费用增加 619 463 元；尽管日内价差扩大提升了储能套利空间，但完全信息下储能仅额外回收 66 284 元，不足以抵消前者影响，表明\textbf{费用上升主要源于高电价与高净负载的时序重合，而非价格波动本身}。波动电价下，问题二、三的比较期费用分别为 14 799 533 元和 14 124 253 元，滚动调整机制的节省率由固定电价下的 2.40\% 提高至 2.60\%。
+
+\vspace{2pt}
+\noindent\textbf{关键词：}\ 微网调度；两阶段随机规划；不调整带；储能套利；滚动调整；信息价值
+}
+
+\newpage
+
+%============================================================
+\section{问题重述}
+
+某小区微网由光伏发电、储能设备与外部电网购电三部分构成，需在满足小区负载的前提下最小化购电费用。调控主体每天 0:00 制定当天逐 10 分钟（每日 $T=144$ 段）的计划购电量。储能参数见表~\ref{tab:param}。
+
+\begin{table}[!htbp]\centering\small
+\caption{储能设备参数（由题面附录 1 得出）}\label{tab:param}
+\begin{tabular}{lcclc}
+\toprule
+参数 & 数值 & \quad & 参数 & 数值\\
+\midrule
+最大容量 & 12000 kWh & & 运行区间 & $[1200,\,10800]$ kWh\\
+最大充/放电功率 & 5000 kW & & 单时段充放电量上限 & 833.33 kWh\\
+初始储电量（2025-01-01 0:00） & 6000 kWh & & 充放电效率 & 90\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+四个问题依次为：问题一，电价与负载每日相同、给定光伏预测，在首尾储电量相等的约束下制定日计划；问题二，负载与光伏逐日变化，供电不足时以 5 倍电价紧急购电，每日 0:00 制定计划；问题三，每日 0:00/6:00/12:00/18:00 可获未来 24 小时整点光伏预报，允许调整购电量，计划高于调整的部分按 50\% 电价违约、低于的部分按 1.5 倍计价，并需分析“是否需要引入其他时刻的预报”；问题四，在逐时段波动电价下重算问题二与问题三。
+
+%============================================================
+\section{问题分析}
+
+微电网的“源—荷—储”协同调度是智能电网的关键问题之一，其难点集中在分布式电源出力与负荷的强不确定性，以及经济性与供电可靠性之间的权衡\upcite{yan}。本题四问共享同一物理系统与同一日调度优化内核，区别只在信息结构与结算规则。
+
+\subsection{问题一的分析}
+
+问题一给定单日的电价、负载与光伏，要求在 0:00 制定当天的计划购电策略。由于相关数据均已提前给出，因此可以将该问题视为确定性优化问题：决策变量为逐时段购电量与储能充放电量，目标为全天购电费最小。难点在于：储能应在哪些时段充、哪些时段放，判据是什么。这一问题中储能的充放电规律也会影响后面三个问题的分析，因此本文不仅给出具体的优化结果，还进一步利用对偶理论分析储能在不同时段进行充放电的原因。此外，题面附录 1 中给出的 6000 kWh 的电量初值存在一定歧义，需进一步讨论。
+
+\subsection{问题二的分析}
+
+问题二把单日推广到全年，并引入两处根本变化：其一，负载与光伏逐日变化，且 0:00 决策时当日真实值未知，题目又未提供任何预报，必须自历史构造预测；其二，供电缺口按 5 倍电价惩罚。由此风险是非对称的——少买按 5 倍罚，多买只按 1 倍浪费——最优计划量应当高于净负载的期望值。这使“点预测 + 确定性优化”不再适用：它会系统性地少买。恰当的框架是两阶段随机规划，一阶段在 0:00 锁定各情景共用的购电量，二阶段在实际值揭晓后调度储能并在必要时紧急购电。核心工作有三：从历史中识别可预测的结构、构造能保留日内相关性的情景集、设计可在线执行的实时追索规则。
+
+\subsection{问题三的分析}
+
+问题三在问题二之上增加两类信息：附件 3 在 0:00、6:00、12:00、18:00 发布的光伏预报，以及随时间推移已经观测到的当日负载。决策由“一次锁定”变为“多时刻滚动”。真正的新意来自结算规则：调整量相对 0:00 计划少提取按 0.5 倍退、多提取按 1.5 倍补，使结算费用关于调整量成为分段线性凸函数，在计划量处斜率由 $0.5p$ 跳至 $1.5p$。由此产生\textbf{不调整带}——信息更新必须大到把能量的边际价值推出该区间，调整才有利。题目所问“是否需要引入其他时刻的预报”，实质是问信息价值能否越过这道摩擦；回答须依靠数值实验，且应把重优化本身的贡献与预报的贡献分离。
+
+\subsection{问题四的分析}
+
+问题四只更换价格过程：电价由附件 1 的固定日曲线换为附件 4 的全年逐时段波动电价，要求重算问题二与问题三。模型内核不必改动——问题一导出的阈值结构建立在一般价格 $p_t$ 之上，不依赖价格的具体形态——需重新标定的只是期末储电价值一个参数。值得回答的是机理问题：价差扩大理应提升储能套利空间，为何总费用反而上升？这要求把费用差异分解为“与储能无关的基准部分”与“储能回收的部分”，分别归因。
+
+\subsection{总体思路}
+
+四问构成一条信息结构单调递进的链条：问题一给出完全信息基准，问题二度量“无预报”的代价，问题三度量“逐步获得预报”的收益，问题四考察价格波动如何改变这些价值。总体求解框架见图~\ref{fig:frame}，每一问均按“输入数据 $\to$ 模型与方法 $\to$ 产出与结论”三段组织，相邻两问之间标出新引入的信息或规则。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig00_framework.pdf}
+\caption{总体求解框架。四问共用同一日调度线性规划内核，逐级引入不确定性、日内信息与价格波动。}\label{fig:frame}
+\end{figure}
+
+%============================================================
+\section{模型假设与符号说明}
+
+\subsection{模型假设}
+
+\begin{assumption}[效率作用位置]
+题目仅给出“充放电效率为 90\%”这一单一数值。本文取充、放电各 90\%（往返 81\%），即充入母线电量 $c_t$ 使储电量增加 $\eta_c c_t$，向母线注入 $d_t$ 使储电量减少 $d_t/\eta_d$，$\eta_c=\eta_d=0.9$。第~\ref{sec:sens} 节给出往返 90\% 口径的敏感性对比。
+\end{assumption}
+
+\begin{assumption}[储能实时可调]
+题目约定 0:00 制定的是“计划购电策略”，未规定充放电同时锁定。储能作为本地物理设备可实时响应，故充放电量属实时决策（追索变量），购电量属承诺决策。
+\end{assumption}
+
+\begin{assumption}[允许弃光、不可反向售电]
+分布式光伏的间歇性与波动性使弃光在实际系统中时有发生，储能可就地消纳部分过剩电能\upcite{yan}；已有微网调度模型也把弃光作为显式惩罚项计入目标\upcite{li}。本文的处理是：功率平衡取不等式，光伏富余且储能受限时允许弃光。弃光不产生收益、购电量非负、不考虑向外网售电三条为本文的结算口径，而非上述文献的结论。
+\end{assumption}
+
+\begin{assumption}[问题三调整基准]
+6:00/12:00/18:00 的调整量差额均相对 0:00 原计划 $q_t$ 计算；每个时段最终只结算一次。
+\end{assumption}
+
+\begin{assumption}[问题四价格可知]
+波动电价于当日 0:00 已知，罚则倍率均以该交易时刻电价为基准。采用这一完全价格信息基准有两点理由：题目给出全年逐 10 分钟的电价数据，却未提供价格预报模型、预报误差或价格生成机制，本文不额外构造无从检验的价格预测器；且问题二、问题三的波动电价版本沿用同一价格信息基准，四问才具有可比性。因此本文报告的差异只反映价格形态的变化，不含价格预测不确定性。
+\end{assumption}
+
+\subsection{符号说明}
+
+\begin{table}[!htbp]\centering\small
+\caption{主要符号}\label{tab:sym}
+\setlength{\tabcolsep}{6pt}\footnotesize
+\begin{tabular}{clc}
+\toprule
+符号 & 含义 & 单位\\
+\midrule
+$t,\ T$ & 时段下标与日内时段数 & ---\\
+$p_t$ & 时段 $t$ 的电价 & 元/kWh\\
+$L_t,\ G_t$ & 小区负载电量、光伏发电量 & kWh\\
+$x_t$ & 计划购电量 & kWh\\
+$a_t,\ q_t$ & 调整后购电量、0:00 原计划量（问题三） & kWh\\
+$c_t,\ d_t$ & 充电量、放电量（均折算至母线侧） & kWh\\
+$e_t$ & 紧急购电量 & kWh\\
+$S_t$ & 时段 $t$ 末的储电量 & kWh\\
+$\eta_c,\ \eta_d$ & 充电效率、放电效率 & ---\\
+$\overline{E}$ & 单时段充放电量上限 & kWh\\
+$\underline{S},\ \overline{S}$ & 储电量运行下限、上限 & kWh\\
+$\kappa_{\mathrm{e}}$ & 紧急购电的结算倍率 & ---\\
+$\mu_t$ & 母线边际电价（功率平衡约束的对偶） & 元/kWh\\
+$\nu_t$ & 储能边际价值（荷电递推约束的对偶） & 元/kWh\\
+$\lambda$ & 期末储电价值 & 元/kWh\\
+$b$ & 规划期 SOC 双向缓冲 & kWh\\
+$\kappa$ & 一阶段内部的紧急惩罚倍率 & ---\\
+$N,\ \pi_n$ & 情景数与情景 $n$ 的概率 & ---\\
+$W,\ h$ & 预测器的候选日数与指数加权尺度 & ---\\
+$\alpha_h,\ \beta_h$ & 官方预报融合权重、日内负载更新系数 & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{时间约定：}附件时间标签为时段起点：$t$ 对应区间起点 $(t+1)\times 10$ 分钟，$t=0$ 为 0:10--0:20，$t=143$ 为 24:00--24:10，与 result 模板的列标签逐位对应。功率（kW）乘 $\Delta t=1/6$ h 化为电量（kWh）。
+
+%============================================================
+\section{数据探索与两项结构性发现}\label{sec:data}
+
+\subsection{负载的确定性周周期}
+
+对附件 2 的负载按星期几分组（图~\ref{fig:data}a）发现显著双模态：周五、周六日负载均值约 78.4 MWh，其余五天约 124.0 MWh，相差 37\%；组内标准差仅约 7.2 MWh，而总体标准差达 24.0 MWh。去除月均后日负载的滞后 7 天自相关为 0.998。这意味着负载的绝大部分“波动”是可由日历完全确定的，若采用不区分星期几的滑动平均预测，会把两个模态平均掉而产生巨大误差。光伏则无周效应（图~\ref{fig:data}b），其出力主要受季节与天气影响\upcite{yan}。
+
+\subsection{官方预报的时间对齐}
+
+附件 3 的“预报 $k$ 小时”存在三种可能解释：区间 $[h,h{+}1)$ 均值、区间 $[h{-}1,h)$ 均值、或时刻 $h{:}00$ 的点预报。对三种约定分别计算预报与实际的偏差与 MAE（表~\ref{tab:align}），结果表明\textbf{点预报}约定下 12:00 发布的 MAE 由 263 kW 降至 34 kW、18:00 发布的误差降为 0，且系统性偏差被消除。故本文按 $t=6(h)-1$ 定位锚点并在锚点间线性插值。若改用区间均值口径，12:00 发布的 MAE 为 263 kW，并伴随系统性相位偏差。
+
+\begin{table}[!htbp]\centering\small
+\caption{附件 3 预报的时间对齐检验（单位：kW）}\label{tab:align}
+\begin{tabular}{lcccccc}
+\toprule
+\multirow{2}{*}{发布时刻} & \multicolumn{2}{c}{区间起点均值} & \multicolumn{2}{c}{区间终点均值} & \multicolumn{2}{c}{\textbf{时刻点预报}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & 偏差 & MAE & 偏差 & MAE & 偏差 & MAE\\
+\midrule
+0:00  & $-26.96$ & 337.36 & $-26.96$ & 433.46 & $-25.59$ & \textbf{181.31}\\
+6:00  & $16.74$  & 366.01 & $-27.02$ & 519.29 & $-9.55$  & \textbf{125.97}\\
+12:00 & $260.11$ & 263.35 & $-368.17$& 379.10 & $2.60$   & \textbf{34.18}\\
+18:00 & $0.01$   & 0.05   & $-28.51$ & 28.51  & $0.00$   & \textbf{0.00}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig01_data_overview.pdf}
+\caption{附件数据全貌。(a)、(b) 给出第~\ref{sec:data} 节的两项结构性发现：负载按星期几分层、光伏只有季节性而无周效应，二者是第~\ref{sec:p2} 节预测器设计的依据。}\label{fig:data}
+\end{figure}
+
+%============================================================
+\section{问题一：确定性日前调度与最优策略的结构}
+
+\subsection{模型建立}
+
+\paragraph{决策变量：}以时段 $t$ 为单位，取四组变量：计划购电量 $x_t\ge0$、充电量 $c_t\ge0$、放电量 $d_t\ge0$（均折算至母线侧）、时段末储电量 $S_t$。其中 $x_t$ 是要交付的策略，$c_t,d_t$ 由储能实时执行，$S_t$ 为状态量。
+
+\paragraph{目标函数：}问题一的电价固定且信息完全，全天购电费即目标：
+\begin{equation}\label{eq:p1obj}
+\min_{x,c,d,S}\ Z=\sum_{t=0}^{T-1} p_t x_t .
+\end{equation}
+式中 $p_t$ 为时段 $t$ 的电价（元/kWh），$T=144$。目标中不含 $c_t,d_t$，储能本身不产生费用，其价值全部通过改变 $x_t$ 的时间分布体现——这一点是引理~\ref{lem:nosim} 成立的前提。
+
+\paragraph{约束条件：}模型共四类约束。
+
+\noindent\textbf{（1）功率平衡：}每个时段供电必须不低于负载：
+\begin{equation}\label{eq:bal}
+x_t + G_t + d_t - c_t \;\ge\; L_t,\qquad t=0,\dots,T-1 .
+\end{equation}
+式中 $L_t,G_t$ 分别为负载与光伏发电量（kWh）。此处取不等式而非等式，是为允许弃光：当光伏富余且储能已满时，多余电量可以直接舍弃而不造成不可行。
+
+\noindent\textbf{（2）荷电状态递推：}储能的跨时段耦合由效率决定：
+\begin{equation}\label{eq:soc}
+S_t = S_{t-1} + \eta_c c_t - d_t/\eta_d,\qquad t=0,\dots,T-1 .
+\end{equation}
+式中 $\eta_c=\eta_d=0.90$。充入母线侧电量 $c_t$ 只有 $\eta_c c_t$ 进入储能，而向母线注入 $d_t$ 需从储能取出 $d_t/\eta_d$，往返效率 $\eta_c\eta_d=0.81$。式~\eqref{eq:soc} 是全模型中唯一连接相邻时段的约束，储能的跨时段套利能力完全由它承载。
+
+\noindent\textbf{（3）首尾循环：}题目要求“每天相同”，故首末储电量相等：
+\begin{equation}\label{eq:cyc}
+S_{-1}=S_{T-1}=6000 .
+\end{equation}
+其水平按题面“根据附件 1 和附录 1 中的数据”取题面附录 1 的初值 6000 kWh。该初值在原文中绑定于 2025 年 1 月 1 日 0:00，而问题一是没有日期的典型日，第~\ref{sec:amb} 节对此展开讨论并给出首尾自由的解。
+
+\noindent\textbf{（4）运行区间与功率上限：}储能不得越出安全区间，单时段充放电量受变流器容量限制：
+\begin{equation}\label{eq:box}
+\underline{S}\le S_t\le \overline{S},\qquad 0\le c_t,\ d_t\le \overline{E},\qquad x_t\ge 0 .
+\end{equation}
+式中 $\underline{S}=1200$ kWh、$\overline{S}=10800$ kWh 为运行下、上限，$\overline{E}=P_{\max}\Delta t=833.33$ kWh 为单时段充放电量上限。
+
+\medskip
+\noindent 式~\eqref{eq:p1obj}--\eqref{eq:box} 共 $5T+1=721$ 个变量、$2T+2=290$ 条等式与不等式约束，全部为线性，无 0--1 变量。
+
+\subsection{两条结构性质}
+
+\begin{lemma}[无同时充放电]\label{lem:nosim}
+若 $\eta_c\eta_d\le1$，则存在最优解使 $c_td_t=0$ 对一切 $t$ 成立，从而线性松弛精确，无需引入 0--1 变量。
+\end{lemma}
+
+\begin{proof}
+设某最优解在时段 $t$ 有 $c_t,d_t>0$。取 $\delta=\min\{c_t,\ d_t/(\eta_c\eta_d)\}>0$，令 $c_t'=c_t-\delta$，$d_t'=d_t-\eta_c\eta_d\,\delta$，其余变量不变。式~\eqref{eq:soc} 中储电增量的变化为 $-\eta_c\delta+\eta_c\eta_d\delta/\eta_d=0$，故各时段储电量不变，式~\eqref{eq:box} 的运行区间与式~\eqref{eq:cyc} 的首尾约束均不受影响；式~\eqref{eq:bal} 左端增加 $\delta(1-\eta_c\eta_d)\ge0$，平衡约束仍满足，多出的电量按假设 3 弃去；且 $0\le c_t',d_t'\le\overline{E}$。目标函数不含 $c,d$，故新解可行且目标不变，而 $c_t'$ 与 $d_t'$ 至少一个为零。对每个同时充放电的时段依次处理即得所述最优解。\end{proof}
+
+\noindent 微电网日内调度模型通常引入 0--1 变量强制充放电互斥，从而成为混合整数规划\upcite{sun}。引理~\ref{lem:nosim} 表明该约束在本文的目标结构下自动满足，模型保持为线性规划，可直接由对偶变量刻画最优策略。
+
+记式~\eqref{eq:bal} 的对偶变量为 $\mu_t\ge0$（母线边际电价），式~\eqref{eq:soc} 的对偶变量为 $\nu_t$（储能边际价值，单位元/kWh）。
+
+\begin{theorem}[阈值型最优策略与不动作带]\label{thm:band}
+最优解满足
+\[
+\begin{aligned}
+c_t>0 \;&\Longrightarrow\; \mu_t\le \eta_c\nu_t, \qquad\quad
+d_t>0 \;\Longrightarrow\; \mu_t\ge \nu_t/\eta_d,\\[2pt]
+c_t=d_t=0 \;&\Longleftarrow\; \eta_c\nu_t<\mu_t<\nu_t/\eta_d .
+\end{aligned}
+\]
+即存在宽度为 $\nu_t\left(1/\eta_d-\eta_c\right)$ 的\textbf{不动作带}；本文参数下该宽度为 $0.2111\,\nu_t$。
+\end{theorem}
+
+\begin{proof}
+对 $c_t$ 的 KKT 条件为 $\mu_t-\eta_c\nu_t+\alpha_t-\beta_t=0$，其中 $\alpha_t,\beta_t\ge0$ 分别对应 $c_t\ge0$ 与 $c_t\le\overline{E}$ 的乘子。若 $0<c_t<\overline{E}$ 则 $\alpha_t=\beta_t=0$，得 $\mu_t=\eta_c\nu_t$；若 $c_t=\overline{E}$ 则 $\beta_t\ge0$ 给出 $\mu_t\le\eta_c\nu_t$。对 $d_t$ 同理得 $\mu_t\ge\nu_t/\eta_d$。由 $\eta_c<1/\eta_d$ 知两阈值间存在非空区间，其中两个方向的调整均无利可图，故最优取 $c_t=d_t=0$。\end{proof}
+
+\noindent 最优策略呈阈值型、且阈值间隔由转换效率决定，这一结构在变效率储能的价格套利研究中亦有对应结论\upcite{flamm}。本文在此基础上进一步指出：该判据必须建立在\textbf{母线边际电价} $\mu_t$ 而非电价 $p_t$ 之上，否则会在光伏富余时段出现系统性误判。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig12_bands.pdf}
+\caption{两条结构性质。效率损耗与非对称罚则各自产生一段“信息不足以驱动动作”的区间，二者是全文策略可解释的基础。}\label{fig:bands}
+\end{figure}
+
+\paragraph{判据必须建立在 $\mu_t$ 而非 $p_t$ 上：}若误用电价 $p_t$，在光伏富余而未购电的时段会出现“违反”。这类时段满足 $x_t=0$、$c_t=G_t-L_t$，平衡约束虽紧但边际电量来自本可弃掉的光伏，故 $\mu_t<p_t$；此时从母线侧看这部分电量的边际成本为零（储能仍占用荷电裕量，其机会成本由 $\nu_t$ 单独计量）。数值上共有 58 个这样的时段，若以 $p_t$ 判据则有 22 个充电时段“违反”，改用 $\mu_t$ 后违反数为 0（图~\ref{fig:thr}）。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig03_p1_threshold.pdf}
+\caption{阈值策略的数值验证。放电时段恰落在带上沿 $\nu_t/\eta_d$，充电时段落在带下沿 $\eta_c\nu_t$ 或更低（光伏富余时严格有利），空闲时段全部落在带内；判据违反数 $0/144$。}\label{fig:thr}
+\end{figure}
+
+\subsection{求解结果}
+
+模型含 721 个变量、290 个等式与不等式约束，用 HiGHS 单纯形法\upcite{highs}求解，耗时不足 0.05 s。结果见表~\ref{tab:p1t1}、表~\ref{tab:p1t2} 与图~\ref{fig:p1}。
+
+\begin{table}[!htbp]\centering\small
+\caption{问题一 购电量（单位：kWh）}\label{tab:p1t1}
+\begin{tabular}{lrlrlr}
+\toprule
+时间段 & 购电量 & 时间段 & 购电量 & 时间段 & 购电量\\
+\midrule
+10:00--10:10 & 0.00 & 12:00--12:10 & 486.40 & 14:00--14:10 & 0.00\\
+16:00--16:10 & 394.93 & 18:00--18:10 & 636.98 & 20:00--20:10 & 0.00\\
+\midrule
+\multicolumn{2}{l}{\textbf{全天购电量}} & \multicolumn{2}{r}{59482.70 kWh} &
+\multicolumn{1}{l}{\textbf{全天购电费}} & \textbf{35126.95 元}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{问题一 充放电量（单位：kWh）}\label{tab:p1t2}
+\begin{tabular}{lrrlrr}
+\toprule
+时间段 & 充电量 & 放电量 & 时间段 & 充电量 & 放电量\\
+\midrule
+0:00--4:00   & 4500.00 & 0.00    & 4:00--8:00   & 833.33 & 6365.84\\
+8:00--12:00  & 4787.96 & 1703.00 & 12:00--16:00 & 5286.04 & 91.10\\
+16:00--20:00 & 0.00    & 5780.13 & 20:00--24:00 & 5333.33 & 2859.87\\
+\midrule
+\multicolumn{2}{l}{\textbf{0:00 储电量}} & \multicolumn{1}{r}{6000.00} &
+\multicolumn{2}{l}{\textbf{24:00 储电量}} & 6000.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+无储能时按净负载直接购电的费用为 48052.05 元，引入储能后降至 \textbf{35126.95 元}，节省 12925.10 元（26.90\%）。储能全天充电 20740.67 kWh、放电 16799.94 kWh，二者之比恰为 $\eta_c\eta_d=0.81$，验证了能量守恒。储电量全天 3 次抵达运行上限、1 次抵达运行下限，储能容量得到充分利用。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig02_p1_schedule.pdf}
+\caption{问题一调度结果（正解）。上：负载、光伏与电价；中：计划购电量（上）与充放电量（下）；下：储电量轨迹，首尾均为 6000 kWh，全天 3 次抵达运行上限、1 次抵达下限。}\label{fig:p1}
+\end{figure}
+
+\subsection{首尾储电量的取值与稳健性}\label{sec:amb}
+
+题面要求“根据附件 1 和附录 1 中的数据”求解，而题面附录 1 给出储能初值 6000 kWh，与“每天首尾相等”联立即得 $S_{-1}=S_{T-1}=6000$，本文以此为正解。但该初值在原文中绑定于 2025 年 1 月 1 日 0:00，而问题一是没有日期的典型日，故另解一个只保留“首尾相等”的首尾自由问题作对照。
+
+两解的结论是：首尾自由的解，其最优首尾水平为 8550 kWh，费用 35118.60 元，仅比正解低 8.35 元（0.024\%）；两解的总购电量、总充电量与表 1 六个指定时段的购电量完全相同，差别只是约 2833 kWh 的充电量在首、末两个时间块之间转移；两解的对偶量逐项一致（$\nu$ 中位数 0.5317、最大值 1.1305），故第~\ref{sec:p2} 节 $\lambda=0.50$ 的标定依据与命题~\ref{prop:greedy} 的判据在两解下均不变。问题二至四一律以题面附录 1 的 2025-01-01 初值为起点，那正是该初值无歧义的场合。因此这一取值\textbf{不影响本文其余全部结论}，完整对比（含轨迹图与逐项数据）见附录 A。
+
+%============================================================
+\section{问题二：两阶段随机规划}\label{sec:p2}
+
+\subsection{信息结构与预测器}
+
+0:00 决策时当日实际负载与光伏均未知，且问题二未提供任何预报数据，可用信息仅为 $k$ 日之前的历史。若直接以当日实际值编制计划，紧急购电将恒为零，属使用未来信息。仅以历史出力为输入、不依赖气象等外生变量的光伏预测已有系统评估\upcite{pedro}：该文以持续模型为基准比较了 ARIMA、$k$ 近邻与神经网络，结论是神经网络类方法在 1--2 小时尺度最优。本文需要的是日前整日（144 时段）预测，且优先保证可解析与可复现，故采用指数加权外推，并同样以“最近一日”（即持续模型）作为基准列。
+
+依据第~\ref{sec:data} 节的结构发现，两类量采用同一形式的指数加权核、不同的候选日集合。设第 $k$ 日的候选历史日按由近及远排为 $k_0>k_1>\cdots>k_{W-1}$，则
+\begin{equation}\label{eq:pred}
+\hat{L}_{k,t}=\sum_{i=0}^{W-1}w_i\,L_{k_i,t},
+\qquad
+w_i=\frac{\exp(-i/h)}{\sum_{m=0}^{W-1}\exp(-m/h)},
+\qquad t=0,\dots,T-1 .
+\end{equation}
+负载的候选集取 $k$ 之前与 $k$ 同星期几的最近 $W$ 天，$(W,h)=(3,1.0)$；光伏无周效应，候选集取 $k$ 之前最近 $W$ 个自然日，$(W,h)=(5,3.0)$。两处均只用严格早于 $k$ 的数据，$h\to\infty$ 退化为等权平均。参数以 $[35,200)$ 选参、$[200,365)$ 检验的分割验证确定，结果见表~\ref{tab:pred}：负载的日总电量绝对误差由 28 日均值的 18622 kWh 降至 1878 kWh，光伏由 4237 降至 1643 kWh。
+
+\begin{table}[!htbp]\centering\small
+\caption{预测器分割验证（日总电量绝对误差，单位：kWh）}\label{tab:pred}
+\begin{tabular}{lrrrr}
+\toprule
+& 最近一日 & 7 日均值 & 28 日均值 & \textbf{本文预测器}\\
+\midrule
+负载 & 13422 & 18633 & 18622 & \textbf{1878}\ \ ($W{=}3,\ h_l{=}1.0$)\\
+光伏 & 2386  & 2240  & 4237  & \textbf{1643}\ \ ($W{=}5,\ h_l{=}3.0$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{情景生成与两阶段模型}\label{sec:p2model}
+
+情景由点预测叠加历史整日残差重采样生成：$\hat{L}^{(n)}=\hat{L}+r_L^{(j)}$，$j$ 自最近 40 日中随机抽取（负载优先取同星期几）。整日重采样保留了日内相关结构——情景集能否反映时段间的相关性，直接影响随机规划的决策质量\upcite{zhang}。作为对照，把残差改为逐时段独立抽取（各时段的边际分布不变，仅打散日内相关性）后，比较期费用由 14\,158\,952 元升至 14\,386\,391 元（高出 227\,438 元，1.61\%），紧急购电量由 109\,749 kWh 增至 247\,818 kWh、紧急天数由 79 天增至 125 天。原因是独立抽样把日内偏差相互抵消，低估了日总净负载的波动幅度，使一阶段系统性少买（脚本 \texttt{scen\_ablation.py}）。取情景数 $N=20$。
+
+记当日的负载—光伏不确定性为 $\xi=(L,G)$，两阶段随机规划的一般形式为
+\begin{equation}\label{eq:2stage}
+\min_{x\ge0}\ \Big\{\sum_t p_t x_t+\mathbb{E}_{\xi}\big[\mathcal{Q}(x,\xi)\big]\Big\},
+\end{equation}
+第一项是 0:00 锁定的一阶段购电成本，第二项是不确定性揭晓后的期望追索成本；追索函数 $\mathcal{Q}(x,\xi)$ 为承诺量 $x$ 锁定、$\xi$ 揭晓后实时阶段的最优成本，由储能动态、充放电功率约束与紧急购电共同决定。这种“日前 here-and-now、实时 wait-and-see”的两阶段架构在电力系统调度中已有成熟应用\upcite{zhang}。$\xi$ 的真实分布未知，本文以上述经验情景集 $\mathcal{N}$（$|\mathcal{N}|=N$，等概率 $\pi_n=1/N$）替代期望，并把 $\mathcal{Q}$ 在每个情景上展开为线性规划，得到确定性等价模型
+\begin{equation}\label{eq:p2obj}
+\min_{x\ge0}\ \sum_t p_t x_t + \sum_{n\in\mathcal{N}}\pi_n\Big(\kappa\sum_t p_t e^{(n)}_t - \lambda S^{(n)}_{T-1}\Big).
+\end{equation}
+式中第一项为一阶段购电费；括号内为情景 $n$ 的追索成本，$\kappa\sum_t p_te^{(n)}_t$ 惩罚该情景下的紧急购电，$-\lambda S^{(n)}_{T-1}$ 为期末剩余储电的记价。约束分三类，对每个情景 $n\in\mathcal{N}$ 分别成立。
+
+\noindent\textbf{（1）情景内功率平衡：}承诺量 $x_t$ 不带上标，即所有情景共用同一计划：
+\begin{equation}\label{eq:p2bal}
+x_t + G^{(n)}_t + d^{(n)}_t + e^{(n)}_t - c^{(n)}_t \ \ge\ L^{(n)}_t,\qquad \forall n,\ t .
+\end{equation}
+与式~\eqref{eq:bal} 相比多出 $e^{(n)}_t$：当某情景下缺口无法由储能补足时，允许紧急购电以保证可行，其代价由目标函数承担。
+
+\noindent\textbf{（2）情景内荷电递推：}各情景共享同一日初储电量：
+\begin{equation}\label{eq:p2soc}
+S^{(n)}_t = S^{(n)}_{t-1} + \eta_c c^{(n)}_t - d^{(n)}_t/\eta_d,\qquad S^{(n)}_{-1}=S_{\text{init}},\qquad \forall n,\ t .
+\end{equation}
+
+\noindent\textbf{（3）规划期 SOC 缓冲与功率上限：}
+\begin{equation}\label{eq:p2box}
+\underline{S}+b\ \le\ S^{(n)}_t\ \le\ \overline{S}-b,\qquad 0\le c^{(n)}_t,\ d^{(n)}_t\le\overline{E} .
+\end{equation}
+与问题一的式~\eqref{eq:box} 相比，上下界各内缩 $b$。这是因为实时执行的真实路径必然偏离所有情景，若规划期就把 SOC 顶到物理边界，实时阶段将失去双向调节余地。
+情景池取自最近 40 日的历史残差，且第一个情景固定为点预测，属经验情景近似而非独立同分布抽样；式~\eqref{eq:2stage} 的离散化仅作为可计算的替代模型，不援引样本平均近似的渐近最优性。三个参数的作用如下：$\lambda$ 为期末储电价值（对应水电调度中的“水值”\upcite{yanshang}，即 24:00 剩余储电的单位机会成本），避免逐日强制 $S_{\text{end}}=S_{\text{init}}$ 带来的过度保守；$b$ 为规划期 SOC 缓冲，为实时偏差预留双向裕量（期初值按可达性放松以保证可行）；$\kappa$ 为一阶段内部紧急惩罚倍率，用以补偿情景追索“完全信息”假设带来的乐观偏差。本文取 $\lambda=0.50$ 元/kWh、$b=600$ kWh、$\kappa=10$，其中 $\lambda$ 与问题一导出的储能边际价值中位数 $0.532$ 元/kWh 相近。这三个参数与情景数 $N$ 在比较期上的灵敏度见第~\ref{sec:senspar} 节。
+
+\subsection{实时追索规则及其最优性}
+
+实时阶段采用因果贪心规则：缺口先放电、不足者紧急购电；富余先充电、装不下则弃掉。下述命题给出该规则在单个时段内的合理性判据。
+
+\begin{proposition}[放电优先于紧急购电的逐时段判据]\label{prop:greedy}
+若在时段 $t$ 有 $\kappa_{\mathrm{e}} p_t \ge \nu_t/\eta_d$（$\kappa_{\mathrm{e}}=5$ 为紧急购电倍率），则相对于保留该电量并按边际价值 $\nu_t$ 计值，以放电替代紧急购电不劣。以问题一确定性基准的对偶量计，$5\min_t p_t = 1.857 > \max_t \nu_t/\eta_d = 1.256$，判据在该基准的所有时段成立。
+\end{proposition}
+
+\noindent 这是逐时段的局部比较，且判据中的 $\nu_t$ 取自问题一的确定性基准。问题二中储电的边际价值随储电量与剩余情景变化：把电量留到高价时段去规避紧急购电时，$\nu_t/\eta_d$ 最高可达 $5\max_t p_t=6.976$ 元/kWh，超过 $5\min_t p_t$，故该判据不保证在线成立，贪心也不跨期最优。为量化这一差距，以事后最优追索为参照：固定一阶段承诺量 $x$ 与日初储电量 $S_{-1}$，在当日实际值 $\xi^{\mathrm{act}}=(L^{\mathrm{act}},G^{\mathrm{act}})$ 已知的条件下求解
+\begin{align}\label{eq:qstar}
+\mathcal{Q}^*(x,\xi^{\mathrm{act}})=\min_{c,d,e,S\ge0}\ & \kappa_{\mathrm{e}}\sum_t p_t e_t-\lambda S_{T-1}\\
+\text{s.t.}\quad & x_t+G^{\mathrm{act}}_t+d_t+e_t-c_t\ge L^{\mathrm{act}}_t,\notag\\
+& S_t=S_{t-1}+\eta_c c_t-d_t/\eta_d,\quad
+\underline{S}\le S_t\le\overline{S},\quad 0\le c_t,d_t\le\overline{E}.\notag
+\end{align}
+与一阶段模型的两处口径差别是：紧急购电按实际结算倍率 $\kappa_{\mathrm{e}}=5$ 计价（不用规划代理 $\kappa$），SOC 取物理上下界（不含规划缓冲 $b$）。于是同一承诺计划下的事后差距为 $\Delta C=C^{\mathrm{greedy}}-\big(\sum_t p_tx_t+\mathcal{Q}^*\big)$，它衡量的是给定 $x$ 后实时规则的次优性，而非全局最优性差距。实现见 \texttt{optlib.clairvoyant\_recourse}，由 \texttt{p2.py} 输出。比较期内贪心执行比事后最优高 328\,197 元，占总费用的 2.32\%，其中 49/334 天更差、单日最大 34\,679 元。故本文把因果贪心作为在线执行启发式，而非最优规则。
+
+本文另实现了基于剩余计划放电量的“价格感知预留”规则与滚动时域（MPC\upcite{li}）追索，比较期内二者费用均高于因果贪心。原因是紧急购电倍率足够大，为后续时段预留电量所减少的紧急购电，不足以抵偿当期因预留而增加的紧急购电。
+
+\subsection{对照实验与结果}\label{sec:p2res}
+
+为量化日前优化与不确定性刻画的价值，设两组对照策略与本文策略比较，并给出费用下界。三种策略采用相同的实时追索规则（上节的因果贪心规则）与相同的跨日储电量衔接，区别只在 0:00 的计划购电量如何确定。\textbf{比较期取 2025 年 2 月 1 日至 12 月 31 日}，与结果文件一致；1 月为预热期，各策略照常运行，但其费用不计入比较。各方案如下：
+\begin{enumerate}[leftmargin=2.2em,itemsep=1pt,label=(\arabic*)]
+\item \textbf{朴素}：不做日前优化，计划购电量取点预测净负载 $x_t=\max(\hat{L}_t-\hat{G}_t,\,0)$，储能只在实时阶段被动响应偏差；
+\item \textbf{点预测 + 确定性优化}：沿用本文模型及其参数（$\lambda,b,\kappa$），但情景集只含点预测这一个情景，即不考虑预测误差的分布。它与本文策略的唯一差别在于情景集，构成一组消融对照；
+\item \textbf{两阶段随机规划}：本文策略，即第~\ref{sec:p2model} 节的模型；
+\item \textbf{完全信息下界}：假设比较期内的实际负载与光伏全部事先已知，对 2 月 1 日至 12 月 31 日一次性求解确定性线性规划，期初、期末储电量均不加限制，也不设紧急购电。任一策略在比较期内的实际运行轨迹都是该问题的可行解，故其最优值是一切策略（包括预知全部未来者）在比较期内费用的下界。
+\end{enumerate}
+各方案在比较期内的费用对比见表~\ref{tab:p2} 与图~\ref{fig:p2}。
+
+\begin{table}[!htbp]\centering\small
+\caption{问题二 各方案费用对比（2025.2.1--12.31，单位：元）}\label{tab:p2}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+策略 & 总费用 & 计划购电费 & 紧急购电费 & 紧急电量（kWh） & 紧急天数\\
+\midrule
+朴素：按点预测净负载购电 & 16 837 194 & 16 380 900 & 456 294 & 123 445 & 28\\
+点预测 + 确定性优化 & 14 718 611 & 12 629 502 & 2 089 109 & 345 077 & 192\\
+\textbf{两阶段随机规划} & \textbf{14 158 952} & 13 508 180 & 650 772 & 109 749 & 79\\
+完全信息下界 & 12 226 042 & 12 226 042 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+两阶段随机规划较朴素策略\textbf{节省 2 678 242 元（15.91\%）}，距完全信息下界 15.81\%。“点预测 + 确定性优化”的计划购电费最低，但因不考虑不确定性而在 192 天发生紧急购电，总费用高于随机规划 559 659 元。该对照组的一阶段计划由期望值情景（点预测）单独确定，本文策略由整个经验情景集确定，二者的实时规则、结算口径与跨日衔接相同，故该差额为随机规划中的随机解价值（value of the stochastic solution）\upcite{hong}；它是 334 天实际数据上的样本外费用差，而非在情景集上取期望的样本内定义值。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig05_p2_compare.pdf}
+\caption{问题二结果（2025.2.1--12.31）。(a) 各方案的费用分解；(b) 本文策略 2--12 月的月度费用构成。}\label{fig:p2}
+\end{figure}
+
+指定日期的计划购电量见表~\ref{tab:p2t1}，储能充放电量与首末储电量见表~\ref{tab:p2t2}；紧急购电结果见表~\ref{tab:p2t3}。四个指定日期中仅 2025.9.23 出现一次极小量紧急购电，说明这些日期的预测质量良好。
+
+\begin{table}[!htbp]\centering\small
+\caption{问题二 指定日期紧急购电}\label{tab:p2t3}
+\begin{tabular}{lllr}
+\toprule
+日期 & 全天购电费（元） & 购电时间段 & 购电量（kWh）\\
+\midrule
+2025.3.20 & 41 876.17 & 无 & 0.00\\
+2025.6.21 & 24 304.14 & 无 & 0.00\\
+2025.9.23 & 43 833.26 & 20:30--20:40 & 6.38\\
+2025.12.21& 62 749.15 & 无 & 0.00\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\vspace{2pt}\footnotesize 注：全天购电费为计划购电量的费用 $\sum_t p_t x_t$，不含紧急购电费；紧急购电按交易时刻电价的 5 倍另行结算。\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{问题二 指定日期的计划购电量（单位：kWh）}\label{tab:p2t1}
+\setlength{\tabcolsep}{6pt}\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+时间段 & \textbf{2025.3.20} & \textbf{2025.6.21} & \textbf{2025.9.23} & \textbf{2025.12.21}\\
+\midrule
+10:00--10:10 & 0.00 & 0.00 & 0.00 & 0.00\\
+12:00--12:10 & 722.55 & 0.00 & 700.27 & 929.35\\
+14:00--14:10 & 0.00 & 0.00 & 0.00 & 0.00\\
+16:00--16:10 & 379.42 & 147.44 & 409.94 & 819.99\\
+18:00--18:10 & 699.06 & 361.58 & 768.91 & 710.93\\
+20:00--20:10 & 0.00 & 0.00 & 0.00 & 0.00\\
+\midrule
+全天购电量 & 66\,280.13 & 37\,615.28 & 67\,585.19 & 94\,367.25\\
+全天购电费（元） & 41\,876.17 & 24\,304.14 & 43\,833.26 & 62\,749.15\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\vspace{2pt}\footnotesize 注：全天购电费为计划购电量的费用 $\sum_t p_t x_t$，紧急购电费另见表~\ref{tab:p2t3}。\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{问题二 指定日期的储能充放电量与储电量（单位：kWh）}\label{tab:p2t2}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+\multirow{2}{*}{时间段} & \multicolumn{2}{c}{\textbf{2025.3.20}} & \multicolumn{2}{c}{\textbf{2025.6.21}} & \multicolumn{2}{c}{\textbf{2025.9.23}} & \multicolumn{2}{c}{\textbf{2025.12.21}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & 充电量 & 放电量 & 充电量 & 放电量 & 充电量 & 放电量 & 充电量 & 放电量\\
+\midrule
+0:00--4:00 & 52.63 & 1\,416.41 & 668.67 & 2\,398.37 & 4\,360.24 & 153.77 & 484.33 & 847.30\\
+4:00--8:00 & 1\,683.32 & 4\,648.64 & 478.00 & 4\,856.60 & 1\,965.81 & 4\,408.69 & 1\,311.79 & 1\,623.74\\
+8:00--12:00 & 4\,224.73 & 2\,777.38 & 8\,166.93 & 0.00 & 2\,963.66 & 1\,896.62 & 4\,972.49 & 5\,833.18\\
+12:00--16:00 & 5\,249.01 & 443.75 & 0.00 & 0.00 & 5\,023.24 & 700.04 & 6\,562.18 & 2\,302.34\\
+16:00--20:00 & 124.28 & 5\,349.82 & 58.02 & 3\,256.57 & 105.70 & 5\,154.27 & 32.95 & 5\,219.49\\
+20:00--24:00 & 8\,927.62 & 2\,331.71 & 6\,268.37 & 1\,867.80 & 4\,550.56 & 2\,851.22 & 9\,093.54 & 2\,197.05\\
+\midrule
+0:00 储电量 & \multicolumn{2}{c}{10\,800.00} & \multicolumn{2}{c}{10\,478.84} & \multicolumn{2}{c}{5\,289.75} & \multicolumn{2}{c}{10\,587.34}\\
+24:00 储电量 & \multicolumn{2}{c}{10\,182.43} & \multicolumn{2}{c}{10\,800.00} & \multicolumn{2}{c}{5\,512.47} & \multicolumn{2}{c}{10\,773.24}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+%============================================================
+\section{问题三：滚动调整与不调整带}
+
+问题三的信息在一天之内分四次到达，决策也随之分四次做出。图~\ref{fig:infotime} 给出完整的信息—决策时序：0:00 锁定当日计划，其后每个发布时刻只能改动尚未到来的时段，而实时层始终按同一条因果贪心规则执行。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig10_infotime.pdf}
+\caption{信息结构与决策时序。决策的覆盖窗口随时刻推移而缩短，可用信息则随之增加，二者的权衡即本节要量化的对象。}\label{fig:infotime}
+\end{figure}
+
+\subsection{结算结构与不调整带}
+
+设某时段计划量为 $q$、实际提取量为 $a$，结算费用
+\begin{equation}\label{eq:settle}
+C(a)=p\min(q,a)+0.5\,p\,(q-a)^{+}+1.5\,p\,(a-q)^{+}
+\end{equation}
+是关于 $a$ 的分段线性凸函数，左斜率 $0.5p$、右斜率 $1.5p$，在 $a=q$ 处有折点。引入 $a=q+u-w,\ u,w\ge0$ 即得线性表示 $C=pq+1.5pu-0.5pw$；由于 $1.5p>0.5p$，最优解不会同时取 $u>0,w>0$，故线性松弛精确。
+
+\begin{theorem}[不调整带]\label{thm:noadj}
+设该时段能量的边际价值为 $\nu$，在计划量 $q$ 处考察边际调整，则最优调整量 $a^*$ 满足
+\[
+\nu<0.5p \;\Rightarrow\; a^*<q,\qquad \nu>1.5p \;\Rightarrow\; a^*>q,\qquad 0.5p<\nu<1.5p \;\Rightarrow\; a^*=q ,
+\]
+其中第一式要求 $q>0$；$\nu$ 恰为 $0.5p$ 或 $1.5p$ 时，相应方向的调整与不调整无差异，$a=q$ 仍是最优解之一。
+\end{theorem}
+
+即\textbf{仅当预报更新足以把能量边际价值推出区间 $[0.5p_t,\,1.5p_t]$ 时，调整才有利}。这一带宽解释了为何调整量远小于预报误差本身，也为“是否值得引入更多预报时刻”提供了判据。
+
+\subsection{预报融合与日内负载更新}\label{sec:calib}
+
+如第~\ref{sec:data} 节所述，官方 0:00 预报（时段 MAE 33.02 kWh）\textbf{反而劣于}历史外推（25.20 kWh），而 12:00、18:00 预报显著更优。以各来源的历史误差确定权重、把多个预报线性组合以降低均方误差，是预测组合的经典做法\upcite{bates}。故对每个发布时刻按最小 MAE 标定融合权重 $\alpha_h$：
+\begin{equation}\label{eq:fuse}
+\hat{G}_h=\alpha_h\,\hat{G}^{\text{官方}}_h+(1-\alpha_h)\,\hat{G}^{\text{历史}},\qquad
+\alpha=\{0{:}0.3,\ 6{:}0.6,\ 12{:}0.9,\ 18{:}0.0\},
+\end{equation}
+融合后 0:00 的 MAE 降至 21.82 kWh，优于两个单独来源。权重在 0:00--12:00 随提前期缩短而升高，18:00 光伏已近于零、官方预报无增量信息故取 0（图~\ref{fig:fc}c），符合预报可信度的物理直觉。
+
+更重要的信息来自日内已观测负载。设 $t_h$ 为 $h{:}00$ 对应的时段下标，记已观测偏差 $\Delta_h=\sum_{t<t_h}(L_t-\hat{L}_t)$，则剩余时段偏差可由线性回归 $\sum_{t\ge t_h}(L_t-\hat{L}_t)\approx\beta_h\Delta_h$ 预测，标定得 $\beta=\{6{:}2.901,\ 12{:}1.083,\ 18{:}0.395\}$，$R^2$ 分别为 0.891、0.596、0.651。6:00 时剩余偏差 MAE 由 1514 kWh 降至 688 kWh。将 $\beta_h\Delta_h$ 按日前形状分摊到剩余时段即得更新后的负载预测。这一信息源对点预测的改善大于官方光伏预报；但第~\ref{sec:abl} 节的消融表明，它在费用上单独并不产生收益，需与官方预报同时启用。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig04_forecast.pdf}
+\caption{预测与预报的精度对比。官方 0:00 预报劣于历史外推，12:00 与 18:00 发布则显著更优，故按提前期标定融合权重 $\alpha_h$。}\label{fig:fc}
+\end{figure}
+
+\subsection{滚动调整模型}
+
+日前—日内多时间尺度滚动、并以实时状态反馈校正的调度框架，是模型预测控制在微电网中的标准用法\upcite{li}。本文的滚动调整属于同一范式，差别在于非对称结算规则使“是否调整”本身成为需要判定的决策。
+
+在每个调整时刻 $h\in\{6,12,18\}$，以当前实际储电量为初值，对剩余时段 $[t_h,T)$ 求解
+\begin{equation}\label{eq:p3obj}
+\min_{u,w\ge0}\ \sum_{t\ge t_h}\big(1.5\,p_t u_t - 0.5\,p_t w_t\big)
++ \sum_{n}\pi_n\Big(\kappa\sum_{t\ge t_h} p_t e^{(n)}_t - \lambda S^{(n)}_{T-1}\Big).
+\end{equation}
+式中 $u_t\ge0$ 为相对原计划的超额提取量、$w_t\ge0$ 为少提取量，二者把分段线性的结算费用线性化：超额按 $1.5p_t$ 计费、少取按 $0.5p_t$ 退费。由 $1.5p_t>0.5p_t$ 知最优解不会同时取 $u_t>0,w_t>0$，故该线性松弛精确。
+
+\noindent\textbf{（1）调整后的功率平衡：}
+\begin{equation}\label{eq:p3bal}
+q_t+u_t-w_t+G^{(n)}_t+d^{(n)}_t+e^{(n)}_t-c^{(n)}_t\ \ge\ L^{(n)}_t,\qquad \forall n,\ t\ge t_h .
+\end{equation}
+
+\noindent\textbf{（2）少提取量不超过原计划：}
+\begin{equation}\label{eq:p3w}
+0\ \le\ w_t\ \le\ q_t,\qquad t\ge t_h .
+\end{equation}
+即最多把该时段的计划量全部退掉，不允许出现负的提取量。储能动态与边界约束同式~\eqref{eq:p2soc}--\eqref{eq:p2box}。$a_t=q_t+u_t-w_t$ 即调整购电量。已过时段的调整量不再更改，储能状态由因果贪心规则逐段推进，全过程严格因果。问题二与问题三的完整求解流程见图~\ref{fig:algo}。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig11_algoflow.pdf}
+\caption{两问的求解流程。(a) 问题二为“一次锁定 + 实时追索”；(b) 问题三在每个发布时刻多一道不调整带判定，只有越出带外的信息更新才会改写计划。}\label{fig:algo}
+\end{figure}
+
+\subsection{结果与“是否需要引入其他时刻预报”}\label{sec:p3res}
+
+按启用的调整时刻逐步扩展，比较期（同问题二，2025.2.1--12.31）的结果见表~\ref{tab:p3} 与图~\ref{fig:p3}。
+
+\begin{table}[!htbp]\centering\small
+\caption{问题三 费用与增量效益（2025.2.1--12.31，单位：元）}\label{tab:p3}
+\setlength{\tabcolsep}{3.4pt}\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+方案 & 总费用 & 基准购电费 & 违约费 & 超额费 & 紧急购电费 & 累计节省\\
+\midrule
+仅 0:00 计划，不调整 & 13 869 486 & 13 420 391 & 0 & 0 & 449 095 & ——\\
+\quad + 6:00 调整 & 13 644 733 & 12 995 851 & 222 796 & 326 306 & 99 780 & 224 753\ (1.62\%)\\
+\quad + 12:00 调整 & 13 615 236 & 12 919 717 & 258 749 & 335 467 & 101 303 & 254 250\ (1.83\%)\\
+\quad + 18:00 调整 & \textbf{13 536 754} & 12 748 972 & 386 219 & 365 978 & 35 585 & \textbf{332 732\ (2.40\%)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{结论：}\textbf{应当引入，收益主要来自 6:00。}三次调整的单步增量分别为 1.62\%、0.21\%、0.57\%，并不单调：6:00 一次调整即贡献全部收益的 67.5\%。6:00 最有价值，因其剩余可调整时段最长；第~\ref{sec:abl} 节的消融显示收益的 73\% 来自重优化本身，已观测负载偏差虽对预测精度贡献最大（$\beta_6=2.901$，$R^2=0.891$），在费用上却不是主要来源。12:00 的增量最小：它削减基准购电费 7.6 万元，但新增违约费 3.6 万元、超额费 0.9 万元，紧急购电费还略增 0.2 万元，净收益仅 2.9 万元；由定理~\ref{thm:noadj}，只有越出不调整带的信息更新才值得调整，而经 6:00 更新后剩余偏差的 MAE 已由 1514 降至 688 kWh。18:00 的增量回升到 0.57\%：此时剩余时段最短、光伏已近于零（该时刻预报误差为 0），日前为防紧急购电而多承诺的电量可以放心按 0.5 倍违约价退掉（基准购电费 $-17.1$ 万元、违约费 $+12.7$ 万元），紧急购电费也再降 6.6 万元。
+
+因此，若调整本身有交易成本或操作代价，仅保留 6:00 一次调整即可获得约三分之二的收益，是性价比最高的方案；若无额外成本，则三次全部启用最优。与不调整相比，紧急购电费由 44.9 万元降至 3.6 万元（降幅 92.1\%），基准购电费减少 67.1 万元，代价是新增违约费 38.6 万元与超额费 36.6 万元。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig06_p3_adjust.pdf}
+\caption{问题三结果（2025.2.1--12.31）。(a) 逐步引入调整时刻的费用分解；(b) 累计节省与单步增量，收益主要来自 6:00。}\label{fig:p3}
+\end{figure}
+
+指定日期的调整购电量见表~\ref{tab:p3t1}，储能充放电量与首末储电量见表~\ref{tab:p3t2}，汇总（含调整总量与紧急购电）见表~\ref{tab:p3key}；四个日期均无紧急购电，故紧急购电的时段列为空。
+
+\begin{table}[!htbp]\centering\small
+\caption{问题三 指定日期结果}\label{tab:p3key}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+日期 & 全天购电费（元） & 调整总量（kWh） & 紧急购电（kWh） & 0:00 储电量 & 24:00 储电量\\
+\midrule
+2025.3.20 & 42\,666.35 & 4\,640.6 & 0.00 & 10\,482 & 10\,653\\
+2025.6.21 & 22\,027.66 & 3\,399.1 & 0.00 & 8\,316 & 8\,630\\
+2025.9.23 & 43\,115.51 & 1\,782.0 & 0.00 & 6\,030 & 5\,725\\
+2025.12.21 & 62\,238.97 & 2\,752.4 & 0.00 & 9\,688 & 9\,842\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\vspace{2pt}\footnotesize 注：全天购电费为按调整量提取的费用 $\sum_t p_t a_t$，不含违约费、超额费与紧急购电费；三者见表~\ref{tab:p3}。\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{问题三 指定日期的调整购电量（单位：kWh）}\label{tab:p3t1}
+\setlength{\tabcolsep}{6pt}\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+时间段 & \textbf{2025.3.20} & \textbf{2025.6.21} & \textbf{2025.9.23} & \textbf{2025.12.21}\\
+\midrule
+10:00--10:10 & 0.00 & 0.00 & 0.00 & 0.00\\
+12:00--12:10 & 626.45 & 0.00 & 489.94 & 934.78\\
+14:00--14:10 & 0.00 & 0.00 & 0.00 & 0.00\\
+16:00--16:10 & 464.46 & 128.71 & 501.75 & 810.52\\
+18:00--18:10 & 167.13 & 0.00 & 310.09 & 154.83\\
+20:00--20:10 & 0.00 & 0.00 & 17.59 & 0.00\\
+\midrule
+全天购电量 & 66\,823.46 & 37\,016.60 & 66\,531.73 & 95\,373.85\\
+全天购电费（元） & 42\,666.35 & 22\,027.66 & 43\,115.51 & 62\,238.97\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\vspace{2pt}\footnotesize 注：购电量为调整后的实际提取量 $a_t$；全天购电费为 $\sum_t p_t a_t$，违约费、超额费与紧急购电费见表~\ref{tab:p3}。\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption{问题三 指定日期的储能充放电量与储电量（单位：kWh）}\label{tab:p3t2}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+\multirow{2}{*}{时间段} & \multicolumn{2}{c}{\textbf{2025.3.20}} & \multicolumn{2}{c}{\textbf{2025.6.21}} & \multicolumn{2}{c}{\textbf{2025.9.23}} & \multicolumn{2}{c}{\textbf{2025.12.21}}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & 充电量 & 放电量 & 充电量 & 放电量 & 充电量 & 放电量 & 充电量 & 放电量\\
+\midrule
+0:00--4:00 & 89.29 & 965.68 & 1\,111.02 & 753.95 & 4\,028.42 & 337.71 & 965.45 & 96.49\\
+4:00--8:00 & 1\,068.82 & 4\,708.58 & 382.29 & 4\,423.17 & 1\,168.97 & 5\,047.27 & 1\,305.31 & 2\,290.52\\
+8:00--12:00 & 2\,224.17 & 2\,777.38 & 7\,658.61 & 0.00 & 3\,932.54 & 1\,896.62 & 4\,700.16 & 5\,912.28\\
+12:00--16:00 & 7\,538.38 & 311.04 & 0.00 & 0.00 & 5\,658.49 & 403.62 & 7\,321.20 & 2\,276.62\\
+16:00--20:00 & 425.22 & 5\,446.52 & 60.16 & 4\,567.43 & 53.43 & 5\,219.05 & 30.99 & 5\,743.90\\
+20:00--24:00 & 9\,120.57 & 2\,214.63 & 6\,209.46 & 2\,464.22 & 4\,250.95 & 2\,835.13 & 8\,731.34 & 2\,215.94\\
+\midrule
+0:00 储电量 & \multicolumn{2}{c}{10\,482.16} & \multicolumn{2}{c}{8\,315.62} & \multicolumn{2}{c}{6\,029.55} & \multicolumn{2}{c}{9\,688.11}\\
+24:00 储电量 & \multicolumn{2}{c}{10\,653.26} & \multicolumn{2}{c}{8\,629.71} & \multicolumn{2}{c}{5\,724.85} & \multicolumn{2}{c}{9\,841.83}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\subsection{信息源消融：收益来自哪里}\label{sec:abl}
+
+第~\ref{sec:p3res} 节得到的 2.40\% 收益交织了三种效应：以真实储电量重新规划的状态闭环、官方光伏预报的细化、日内负载偏差的反馈。调度实践中容易把闭环控制自带的收益记在外部预报账上，而题目所问恰是“是否需要引入其他时刻的预报”，因此必须把三者分离。为此在调整时刻完全相同（6:00/12:00/18:00 均重优化）的前提下做 $2\times2$ 全因子消融（脚本 \texttt{ablation.py}，随机种子、初始储电量与结算口径完全一致）：B 只用 0:00 的光伏融合预报与日前负载预测，但以真实当前储电量重新规划；C 再启用各时刻新发布的官方预报；D 再启用日内已观测负载偏差的 $\beta$ 更新；E 两者同时启用，即本文策略。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig13_ablation.pdf}
+\caption{问题三信息源的 $2\times2$ 全因子消融（2025.2.1--12.31）。横向为官方光伏预报的开关，纵向为日内负载观测更新的开关；箭头上的数字为该步的费用增量，负值表示节省。}\label{fig:abl2}
+\end{figure}
+
+\noindent 四项恰好可加：重优化 243 567 $+$ 官方预报 78 229 $-$ 负载观测 13 543 $+$ 交互 24 480 $=$ 332 732 元。三点结论如下：
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt]
+\item \textbf{收益主体来自重优化本身}：B 相对 A 已节省 243 567 元（1.76\%），占全部收益的 73\%。即便不引入任何新预报，仅凭真实储电量重新规划剩余时段就能拿到大部分好处。
+\item \textbf{官方预报确有增量价值}：C 相对 B 再降 78 229 元（0.56\%）。对题目所问“是否需要引入其他时刻的预报”，该结果给出肯定回答，但其贡献居于第二位。
+\item \textbf{预测精度的改善不等于经济收益}：方案 D 把 6:00 的剩余偏差 MAE 由 1514 压到 688 kWh（改善 54.6\%），费用却比 B 高 13\,543 元。分项看，其物理运行确有改善：基准购电费降 19.5 万元、紧急购电费降 4.4 万元，紧急购电量由 17\,082 降至 8\,456 kWh；但调整量被推高 42.6\%（799\,833 至 1\,140\,395 kWh），新增违约费 11.5 万元与超额费 13.7 万元合计 25.3 万元，恰好抵消并略超过 23.9 万元的物理收益。
+\end{enumerate}
+
+\noindent 第三点与定理~\ref{thm:noadj} 的不调整带互为印证：在 0.5/1.5 倍的非对称罚则下，调整本身带有摩擦成本，信息只有大到越出摩擦区间才值得据以行动。当官方预报同步更新时（E 相对 C），单位新增调整量带来的物理收益由 0.70 元/kWh 升至 0.81 元/kWh，同样量级的摩擦成本被覆盖，负载反馈转为 10\,936 元的净收益，对应表中 24\,480 元的正向交互项。
+
+\noindent 据此可以回答题目所问：官方预报具有 78\,229 元（0.56\%）的纯边际经济价值，且是让日内负载反馈由负转正的必要条件，应当引入；但调度收益的主体（73\%）来自状态闭环重优化本身，若把全部收益归功于预报，会显著高估外部信息的作用。各方案优于不调整的天数为 185--221 天（共 334 天），说明调整并非每天都有利。
+
+%============================================================
+\section{问题四：波动电价}\label{sec:p4}
+
+\subsection{波动电价的统计特征}
+
+附件 4 电价与附件 1 的均值完全相同（均为 0.7662 元/kWh），标准差由 0.3133 升至 0.3407，是一次近似保均值的方差扩张；在比较期内，波动电价均值为 0.7575 元/kWh，甚至略低于固定电价。进一步把逐日电价分解为对固定电价 $\bar{p}$ 的水平缩放加残差，
+\begin{equation}\label{eq:pshape}
+p_{d,t}=\alpha_d\bar{p}_t+\epsilon_{d,t},
+\qquad
+\alpha_d=\frac{\sum_t p_{d,t}}{\sum_t\bar{p}_t}
+\quad(\text{该定义使 }\textstyle\sum_t\epsilon_{d,t}\equiv0),
+\end{equation}
+比较期内日水平 $\alpha_d$ 的中位数为 1.010、范围 $0.70\sim1.20$；逐日的日内 Pearson 相关系数 $\mathrm{corr}(p_{d,\cdot},\bar{p})$ 中位数 0.976、10\% 分位 0.947、最小 0.900，缩放模型的逐日 $R^2$ 中位数 0.950、10\% 分位 0.886（\texttt{p4\_stats.py}）。即附件 4 基本继承了附件 1 的日内形态，主要变化是逐日水平与围绕该形态的抖动。这是一项经验观察：问题一的阈值结构由一般价格 $p_t$ 下的线性规划与 KKT 条件导出，本就不依赖形态相似，故此处只说明前三问的模型内核可直接复用，不作为定理适用性的论据。
+
+直觉上价差扩大应提升储能套利价值、降低费用，但实际结果相反。比较期内的差异分解如下：
+
+\begin{table}[!htbp]\centering\small
+\caption{固定电价与波动电价的费用差异分解（2025.2.1--12.31，单位：元）}\label{tab:p4dec}
+\begin{tabular}{lrrr}
+\toprule
+& 固定电价 & 波动电价 & 差额\\
+\midrule
+无储能基准费用 & 16 407 320 & 17 026 783 & $+619\,463$\\
+完全信息下界   & 12 226 042 & 12 779 221 & $+553\,179$\\
+\midrule
+\multicolumn{3}{l}{储能多回收的部分} & $-66\,284$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+关键在于价格与净负载的相关性：比较期内 $\mathrm{corr}(p_t,\ L_t-G_t)$ 由固定电价的 0.076 升至波动电价的 0.262。现货电价与需求侧负荷水平正相关、从而抬高购电方成本，是电力市场中的既有结论\upcite{song}，附件 4 的价格序列复现了这一特征。即波动电价恰在净负载高的时段更贵，使无储能基准费用先天高出 61.9 万元。另一方面，日内峰谷差均值由 1.024 升至 1.099（$+7.32\%$），储能套利空间确实增大，但多回收的只有 6.6 万元：在完全信息下界中，放电吞吐量仅增加 3.81\%，储能带来的节省（无储能基准费用与下界之差）由 418.1 万增至 424.8 万元，仅增加 1.59\%。为判断价差传导受何种物理约束制约，对完全信息下界放宽储能参数作对照：充放电功率上限加倍时，多回收升至 11.2 万元；储能容量加倍仅升至 9.7 万元，容量减半反而升至 9.0 万元；二者同时加倍为 19.1 万元。放宽功率的作用大于放宽容量，且多回收对容量并不单调，说明传导不足主要受充放电功率制约，而非储能容量已经饱和；在所有配置下，多回收均远小于基准费用增量 61.9 万元（统计见 \texttt{p4\_stats.py}）。\textbf{就本题数据与本文模型而言，费用上升来自价格与需求的正相关，而非价格波动本身。}
+
+\subsection{结果}
+
+按比较期重新标定期末储电价值，网格 $\{0.20,0.35,0.50,0.65\}$ 的结果见表~\ref{tab:p4lam}：折算后费用最低者为 $\lambda=0.35$，它与 $\lambda=0.50$ 仅差 4402 元（0.03\%），费用对 $\lambda$ 并不敏感；$\lambda$ 越大，期末保留的储电越多：紧急购电量由 12.8 万 kWh 单调降至 11.2 万 kWh，期末储电量由 2715 kWh 升至 10 509 kWh。故本文取 $\lambda=0.35$。
+
+\begin{table}[!htbp]\centering\small
+\caption{问题四 期末储电价值 $\lambda$ 的重标定（2025.2.1--12.31；费用单位元，电量单位 kWh）}\label{tab:p4lam}
+\setlength{\tabcolsep}{6pt}\footnotesize
+\begin{tabular}{crrrrr}
+\toprule
+$\lambda$ & 折算后总费用 & 原始总费用 & 紧急购电量 & 紧急天数 & 期末储电量\\
+\midrule
+0.20 & 14 823 665 & 14 824 336 & 128 073 & 93 & 2 715\\
+\textbf{0.35} & \textbf{14 801 235} & 14 799 533 & 124 762 & 89 & 2 800\\
+0.50 & 14 805 637 & 14 805 411 & 116 285 & 84 & 9 433\\
+0.65 & 14 853 458 & 14 853 805 & 111 785 & 85 & 10 509\\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\vspace{2pt}\footnotesize 注：不同 $\lambda$ 会留下不同的期末库存，直接比较原始总费用并不公平；“折算后总费用”按统一的参照单价 0.55 元/kWh 把期末与期初储电量之差折算入费用，即 $\text{总费用}-0.55\,(S_{\text{end}}-S_{\text{start}})$，选参以该列为准。数据由 \texttt{p4.py} 输出至 \texttt{p4\_summary.json}。\end{minipage}
+\end{table}
+
+两个口径在比较期内的结果见表~\ref{tab:p4}，各方案定义与比较期同第~\ref{sec:p2res} 节。
+
+\begin{table}[!htbp]\centering\small
+\caption{问题四 各方案费用（2025.2.1--12.31，单位：元）}\label{tab:p4}
+\begin{tabular}{llrrr}
+\toprule
+口径 & 策略 & 总费用 & 紧急购电费 & 相对固定电价\\
+\midrule
+\multirow{4}{*}{问题二}
+ & 朴素 & 17 481 992 & 524 090 & $+3.83\%$\\
+ & 点预测 + 确定性优化 & 15 480 291 & 2 400 829 & $+5.17\%$\\
+ & \textbf{两阶段随机规划} & \textbf{14 799 533} & 747 790 & $+4.52\%$\\
+ & 完全信息下界 & 12 779 221 & 0 & $+4.52\%$\\
+\midrule
+\multirow{4}{*}{问题三}
+ & 仅 0:00 计划 & 14 501 891 & 522 146 & $+4.56\%$\\
+ & \quad + 6:00 & 14 239 496 & 119 108 & $+4.36\%$\\
+ & \quad + 12:00 & 14 205 058 & 119 417 & $+4.33\%$\\
+ & \quad \textbf{+ 18:00（全部）} & \textbf{14 124 253} & 45 921 & $+4.34\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+调整机制的价值由固定电价下的 2.40\% 升至 2.60\%（377 638 元）：价格波动放大了误判的代价，也就放大了信息更新的价值（图~\ref{fig:p4}c）。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig07_p4_price.pdf}
+\caption{问题四。波动电价与固定电价均值相同，但与净负载正相关，使无储能基准费用先天更高；误判代价随之放大，滚动调整的价值也相应提高。}\label{fig:p4}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig08_year_operation.pdf}
+\caption{比较期（2025.2.1--12.31）运行情况。储电量轨迹呈现与负载相同的周周期与季节性；滚动调整把紧急购电的发生频次与规模同时压低。}\label{fig:year}
+\end{figure}
+
+%============================================================
+\section{模型检验与灵敏度分析}\label{sec:sens}
+
+\subsection{结果校验}
+
+本文编写独立校验脚本 \texttt{verify.py} 对五个 result 文件逐项核对，全部通过：
+
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{结构}：工作表名称与数量、334 个日期行（2025-02-01 至 12-31）、144 个时段列且标签自 \texttt{0:10-0:20} 起、全天购电量与逐段之和一致、充放电量表 $334\times6=2004$ 行。
+\item \textbf{物理}：逐时段“购电 + 光伏 + 放电 $-$ 充电 + 紧急购电 $\ge$ 负载”（最小裕量 $-2.3\times10^{-13}$，为浮点误差）；储电量全年始终位于 $[1200,10800]$；跨日荷电状态连续（当日 24:00 $=$ 次日 0:00）；单时段充放电量不超过 833.33 kWh；无同时充放电时段，与引理~\ref{lem:nosim} 一致。
+\item \textbf{起点}：2025-01-01 0:00 储电量为 6000 kWh；1 月作为预热期（预测器需要历史数据），自 2 月 1 日起记录结果，文中各方案的费用对比也按这一比较期统计。
+\end{itemize}
+
+\subsection{效率口径的灵敏度}
+
+若改用“往返效率 90\%”口径（$\eta_c=1,\eta_d=0.9$ 或 $\eta_c=\eta_d=\sqrt{0.9}$），储能损耗减小，套利空间增大：问题一正解的日费用由 35126.95 元分别降至 34168.61 元与 33801.50 元。定理~\ref{thm:band} 的形式不变，仅不动作带宽度由 $0.2111\nu_t$ 分别收窄至 $0.1111\nu_t$ 与 $0.1054\nu_t$；两种口径下首尾自由带来的节省也仅为 7.32 元与 7.72 元。即\textbf{结构性结论对效率口径稳健}，仅数值随之平移。
+
+\subsection{参数灵敏度}\label{sec:senspar}
+
+以基准参数（$\lambda=0.50$，$b=600$，$\kappa=10$，$N=20$）为中心，每次只改变一个参数，重跑问题二全年仿真并按比较期统计费用（脚本 \texttt{sensitivity.py}，全表见附录 B，结果见表~\ref{tab:sens}）。为避免“期末放空储能”的参数显得更便宜，费用按比较期内储电量增量以 0.55 元/kWh 折算后比较；基准一轮逐元复现了表~\ref{tab:p2} 的 14 158 952 元。
+
+
+
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \textbf{期末储电价值 $\lambda$}：在 $[0.35,0.65]$ 内费用变化介于 $-0.335\%$ 与 $+0.127\%$ 之间，以 $\lambda=0.45$ 最低；$\lambda$ 越大，期末越倾向于保留储电，紧急购电电量随之单调减少。
+\item \textbf{SOC 缓冲 $b$}：$b$ 越小费用越低（$b=200$ 时 $-0.223\%$），但紧急购电天数由 79 天增至 104 天；$b=1000$ 时费用上升 $+0.719\%$。$b$ 实质上是在费用与紧急购电频次之间取舍，本文取 $b=600$ 为折中。
+\item \textbf{紧急惩罚倍率 $\kappa$}：在 $[5,15]$ 内费用变化不超过 0.27\%，以 $\kappa=7.5$ 最低；紧急购电电量随 $\kappa$ 增大由 161 825 kWh 降至 102 294 kWh，但 $\kappa\ge12.5$ 后已几乎不再下降（103 353$\to$102 294 kWh），说明一阶段已基本买至情景包络。
+\item \textbf{情景数 $N$}：在同一随机种子下（不同 $N$ 的情景为嵌套抽取），由 10 增至 20 费用下降 0.18\%，20 以上变化不超过 0.01\%，据此取 $N=20$。
+\end{itemize}
+
+基准参数并非比较期上的逐项最优：单独调整 $\lambda$、$b$ 或 $\kappa$ 至多还可再降 0.335\%。但全部扫描点的费用变化都在 $-0.335\%$ 至 $+0.719\%$ 之内，远小于各策略之间的差距（点预测组比本文策略高 3.95\%，朴素策略高 18.92\%），\textbf{参数取值不改变本文的比较结论}。
+
+%============================================================
+\section{模型的评价与推广}
+
+\subsection{模型的优点}
+
+（1）四问统一于同一优化内核，仅信息结构与结算规则不同，逻辑一致且便于交叉验证；（2）给出可证明的结构性结论（引理~\ref{lem:nosim}、定理~\ref{thm:band}、定理~\ref{thm:noadj}、命题~\ref{prop:greedy}），使策略可解释而非黑箱；（3）全部为线性规划，无需 0--1 变量，全年 365 天求解耗时约 50 s，可复现性强；（4）关键判断（预报时间对齐、预测器结构、追索规则）均以数据检验而非假定。
+
+\subsection{模型的不足}
+
+（1）情景数受限于计算量，尾部刻画不够充分，可用场景削减\upcite{zhang}或分布鲁棒优化\upcite{li}改进；情景中负载与光伏残差分别独立抽样，保留了各自的日内时序结构，但未保留源荷同日的联合相关性。（2）期末储电价值取常数。水电调度中的水值即由动态规划逆序推导、随库容与时段而变\upcite{yanshang}；本文若改用随荷电状态变化的分段线性价值函数（近似动态规划值函数），应可进一步逼近下界。（3）$\alpha$、$\beta$ 与 $\lambda,b,\kappa$ 均在包含评价期的历史上标定，属回顾性样本内标定，未做逐日滚动的因果估计，可能使问题三的预报价值略偏乐观。（4）两阶段模型的情景内追索假设当日路径已知，与部署时的因果执行存在乐观偏差，$\kappa$ 仅为规划阶段的代理惩罚（实际结算仍按 5 倍电价），未证明其恰好抵消该偏差；未考虑储能循环寿命衰减，长期运行下应按充放电循环次数计入老化成本\upcite{sun}。（5）18:00 发布的官方预报覆盖至次日 18:00，本文把优化窗口截断在当日 24:00，跨午夜部分的价值仅由常数单价的 $\lambda S_{T-1}$ 近似；若把窗口延至发布后 24 小时并只执行到下一决策点，18:00 的信息价值可能被低估。问题三的调整基准依赖假设 4，若题意为逐次相对上次调整量，模型需相应修改。
+
+\subsection{模型的推广}
+
+本文的内核是“非对称结算下的两阶段承诺—追索调度”，其适用范围不限于微网购电。
+
+\noindent\textbf{（1）同类能源系统：}电动汽车与电池储能的联合调度\upcite{hong}，以及园区综合能源站、数据中心的 IT 负载调度，若同样具有“容量与功率双重受限的储能 + 需提前申报的用能计划 + 偏差按非对称罚则结算”的结构，则替换效率参数与罚则倍率后，式~\eqref{eq:p1obj}--\eqref{eq:box} 与定理~\ref{thm:band}、定理~\ref{thm:noadj} 可以沿用；第~\ref{sec:p4} 节已表明价格过程的更换不需要改动模型内核。
+
+\noindent\textbf{（2）一般的双边惩罚调度问题：}把电量换成任意可存储资源，“少交付罚 $\alpha p$、多交付罚 $\beta p$（$\alpha<1<\beta$）”这一结算形式，在数学结构上可类比供应链的柔性合同、云资源预留、天然气管容预订等场景。只要结算具有这种分段线性凸结构，定理~\ref{thm:noadj} 的推理即给出宽度为 $(\beta-\alpha)p$ 的不调整带，据此可先做信息价值的事前筛选：只有当预期的边际价值修正量超过该带宽时，才值得投入成本去获取新信息。这一判据把“该不该买这份预报”从经验判断变为可计算的比较。
+
+\noindent\textbf{（3）方法层面：}本文用“完全信息下界 + 全因子消融”定位收益来源的做法，可迁移到其他多信息源的调度评价：下界给出改进空间的上界，消融把已实现的收益拆到各信息源，二者合用即可判断继续投入的方向。
+
+\noindent\textbf{推广的边界：}第~\ref{sec:p4} 节“价差传导主要受充放电功率制约”的结论依赖本题的储能配置（$\overline{E}/\overline{S}=7.7\%$），功率相对富余的系统不一定适用；第~\ref{sec:abl} 节“负载观测须与预报同用”的交互效应也依赖本题的罚则倍率，罚则更缓时摩擦变小，该结论可能反转。
+
+%============================================================
+\section{结论}
+
+本文以“信息与灵活性的价值”为主线求解了微网购电调控问题，四点结论如下。
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item 确定性情形下最优策略是关于\textbf{母线边际电价} $\mu_t$ 的阈值型策略，充放电阈值之间存在宽 $0.2111\,\nu_t$ 的不动作带；判据须建立在 $\mu_t$ 而非电价之上，数值验证零违反。日费用由 48052.05 元降至 35126.95 元（$-26.90\%$）。
+\item 负载具有\textbf{确定性周周期}（周五、周六低 37\%，滞后 7 天自相关 0.998），据此设计的预测器把负载日总电量绝对误差由 18622 kWh 降至 1878 kWh；两阶段随机规划在比较期费用 14 158 952 元，较朴素策略省 15.91\%，其中 559 659 元为样本外随机解价值。
+\item 非对称罚则产生不调整带 $[0.5p_t,1.5p_t]$。\textbf{应当引入其他时刻的预报}，比较期节省 2.40\%，且仅 6:00 一次调整即得约三分之二收益；消融表明 73\% 的收益来自重优化本身，官方预报另贡献 78 229 元，日内负载观测须与预报同用才转为正收益。
+\item 波动电价与固定电价\textbf{均值相同}，费用上升源于价格与净负载相关性由 0.076 升至 0.262，而非波动本身；储能虽多回收 6.6 万元，但峰谷差 $+7.3\%$ 只传导为吞吐量 $+3.8\%$、节省额 $+1.6\%$；放宽对照表明传导主要受充放电功率制约，功率加倍后多回收也仅 11.2 万元，远小于基准增量 61.9 万元。
+\end{enumerate}
+
+%============================================================
+\section*{AI 工具使用声明}
+\addcontentsline{toc}{section}{AI 工具使用声明}
+
+本参赛队在竞赛过程中使用了 AI 工具，主要用于题意梳理与模型表述检查、Python 程序调试、图表呈现优化、论文语言与结构检查以及参考文献格式整理，详细使用情况见支撑材料。
+
+%============================================================
+{\xeCJKsetup{CJKecglue={}}
+\begin{thebibliography}{99}\small
+\bibitem{yan} 颜勤, 余国翔. 光储充建一体站微电网研究综述[J]. 电力科学与技术学报, 2024, 39(1): 1--12.
+\bibitem{li} 李嘉伟, 巨云涛, 张璐, 等. 基于分布鲁棒模型预测控制的微电网多时间尺度优化调度[J]. 电力工程技术, 2024, 43(4): 45--55.
+\bibitem{sun} 孙浩, 张磊, 许海林, 等. 微电网日内调度计划的混合整数规划模型[J]. 电力系统自动化, 2015, 39(19): 21--27.
+\bibitem{flamm} FLAMM B, EICHLER A, SMITH R, et al. Price arbitrage using variable-efficiency energy storage[J]. Journal of Physics: Conference Series, 2019, 1343(1): 012060.
+\bibitem{highs} HUANGFU Q, HALL J A J. Parallelizing the dual revised simplex method[J]. Mathematical Programming Computation, 2018, 10(1): 119--142.
+\bibitem{pedro} PEDRO H T C, COIMBRA C F M. Assessment of forecasting techniques for solar power production with no exogenous inputs[J]. Solar Energy, 2012, 86(7): 2017--2028.
+\bibitem{zhang} 仉梦林, 胡志坚, 王小飞, 等. 基于动态场景集和需求响应的二阶段随机规划调度模型[J]. 电力系统自动化, 2017, 41(11): 68--76.
+\bibitem{yanshang} 鄢尚, 赵云发, 黄炜斌, 等. 基于电力系统成本的水电站中长期优化运行[J]. 水力发电, 2014, 40(4): 69--72.
+\bibitem{hong} 洪道凯, 王晓方, 王哲, 等. 计及 EV 和电池储能的能源调度策略[J]. 能源与环保, 2023, 45(1): 273--280.
+\bibitem{bates} BATES J M, GRANGER C W J. The combination of forecasts[J]. Operational Research Quarterly, 1969, 20(4): 451--468.
+\bibitem{song} 宋艺航, 谭忠富, 于超, 等. 需求侧峰谷分时电价对供电公司购售电风险影响分析模型[J]. 电工技术学报, 2010, 25(11): 183--190.
+\end{thebibliography}}
+
+\newpage
+\appendix
+\section*{附\quad 录}
+\addcontentsline{toc}{section}{附录}
+
+\subsection*{附录 A\quad 问题一首尾储电量取值的完整对比}
+
+\paragraph{依题面的取值：}问题一是四问中唯一明确要求“根据附件 1 和\textbf{附录 1} 中的数据”求解的一问，而题面附录 1 给出了储能初值 6000 kWh。若把问题一中“每天相同”的日子视为 2025 年中的一天，则“每天首尾储电量相等”与“年初为 6000 kWh”联立，即得每天首尾均为 6000 kWh，二者内部自洽。据此本文以 $S_{-1}=S_{T-1}=6000$ 为正解，表~\ref{tab:p1t1}、表~\ref{tab:p1t2} 与 \texttt{result1.xlsx} 均按此给出。
+
+\paragraph{该前提的适用性：}上述推理依赖题面未给出的前提：\textbf{问题一的典型日属于 2025 年，并以 2025 年 1 月 1 日为起点}。以下三点与该前提不符：题面附录 1 原文把 6000 kWh 绑定在“2025 年 1 月 1 日 0:00”这一具体时刻；问题一题面不含任何年份或日期，而以“\textbf{若}每天的电价和小区负载相同”设定一个无日期的典型日；附件 1 的时间列只有时刻而无年月日。此外，表 2 要求填报 0:00 与 24:00 的储电量；若二者皆为给定常数，这一栏便无需求解。
+
+\paragraph{首尾自由时的解：}若不把 2025-01-01 的初值强加于问题一，只保留题面明确要求的首尾相等，则 $S_{-1}=S_{T-1}$ 成为决策变量。令首尾水平 $S_0$ 在 $[1200,10800]$ 内逐点取值求解，得到费用关于 $S_0$ 的曲线（图~\ref{fig:amb}(b)）。曲线在 $S_0=8550$ kWh 处取得最低点 35118.60 元，比正解低 8.35 元（0.024\%）；在 $[4800,9600]$ 内费用变化不超过 15 元，仅贴近 1200 或 10800 两端才明显上升（分别 $+83.6$ 与 $+57.1$ 元），因为那会挤占一整天的套利空间。直接以 $S_{-1}$ 为决策变量求解，得到的正是这一最低点。两解对比见表~\ref{tab:amb}。
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption{问题一 正解与首尾自由的解对比}\label{tab:amb}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lrr}
+\toprule
+项目 & 正解（首尾 6000） & 首尾自由的解\\
+\midrule
+首尾储电量（kWh） & 6000.00 & 8550.00\\
+全天购电量 / 充电量（kWh） & \multicolumn{2}{c}{59482.70 / 20740.67（两解完全相同）}\\
+全天购电费（元） & \textbf{35126.95} & 35118.60（低 8.35 元，0.024\%）\\
+0:00--4:00 / 20:00--24:00 充电量 & 4500.00 / 5333.33 & 1666.67 / 8166.67\\
+$\nu$ 中位数 / 最大值 & \multicolumn{2}{c}{0.5317 / 1.1305（\textbf{对偶完全一致}）}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+两解的\textbf{总购电量与总充电量完全相同}：二者同为循环解、服务同一负载、往返效率相同，能量平衡决定了总量。差别只在首尾两端\textbf{何时购电充电}。两条储电量轨迹在 1:30--22:40 完全重合（图~\ref{fig:amb}(a)），首尾自由的解把约 2833 kWh 的充电量由凌晨移到深夜，使日末储电量由 6000 升至 8550 kWh，因两段电价略有差异而少付 8.35 元。
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{../figures/fig09_p1_ambiguity.pdf}
+\caption{问题一首尾储电量的取值。(a) 正解与首尾自由的解各自的储电量轨迹，二者在 1:30--22:40 完全重合，仅首尾两端不同；(b) 费用关于强制首尾水平的曲线，最低点位于 8550 kWh，6000 kWh 处仅高 8.35 元。}\label{fig:amb}
+\end{figure}
+
+\paragraph{对后续问题的影响：}两解的对偶量\textbf{逐项相同}（$\nu$ 中位数 0.5317、最大值 1.1305）。$\nu$ 反映的是电价套利的\textbf{边际}结构，即哪些时段的价差被储能连接起来，而非储电量的绝对水平；两解只在首尾两端调整了充电时点，所连接的价格对不变。因此第~\ref{sec:p2} 节期末储电价值 $\lambda=0.50$ 的标定依据（$\approx\nu$ 中位数 0.532）与命题~\ref{prop:greedy} 的判据（$5\min_t p_t=1.857>\max_t\nu_t/\eta_d=1.256$）在两解下完全一致。问题二至四均以题面附录 1 的 2025-01-01 0:00 储电量 6000 kWh 为起点，那正是该初值没有歧义的适用场合。故这一取值问题\textbf{不影响本文其余全部结论}。
+
+\noindent 正解（6000 kWh）与首尾自由的解（8550 kWh）仅差 8.35 元，本文结论对该取值稳健。若评阅采用首尾自由的口径，只需将表~\ref{tab:p1t2} 首尾两个时段块的充电量改为 1666.67 与 8166.67 kWh、首尾储电量改为 8550 kWh，全天购电费改为 35118.60 元，其余结果不变。
+
+
+
+
+\clearpage
+\subsection*{附录 B\quad 问题二参数灵敏度扫描全表}
+
+\begin{table}[!htbp]\centering\small
+\caption{问题二参数灵敏度（2025.2.1--12.31，费用按比较期储电量增量折算）}\label{tab:sens}
+\setlength{\tabcolsep}{7pt}\footnotesize
+\begin{tabular}{llrrr}
+\toprule
+参数 & 取值 & 费用变化 & 紧急电量（kWh） & 紧急天数\\
+\midrule
+\multirow{7}{*}{$\lambda$} & 0.35 & $-0.157\%$ & 120 032 & 84\\
+ & 0.40 & $-0.172\%$ & 119 414 & 81\\
+ & 0.45 & $-0.335\%$ & 110 069 & 80\\
+ & \textbf{0.50（基准）} & 0 & 109 749 & 79\\
+ & 0.55 & $+0.030\%$ & 109 718 & 80\\
+ & 0.60 & $+0.075\%$ & 109 515 & 81\\
+ & 0.65 & $+0.127\%$ & 109 328 & 81\\
+\midrule
+\multirow{5}{*}{$b$（kWh）} & 200 & $-0.223\%$ & 141 684 & 104\\
+ & 400 & $-0.199\%$ & 124 042 & 89\\
+ & \textbf{600（基准）} & 0 & 109 749 & 79\\
+ & 800 & $+0.328\%$ & 97 226 & 77\\
+ & 1000 & $+0.719\%$ & 85 073 & 67\\
+\midrule
+\multirow{5}{*}{$\kappa$} & 5 & $+0.019\%$ & 161 825 & 100\\
+ & 7.5 & $-0.269\%$ & 123 754 & 89\\
+ & \textbf{10（基准）} & 0 & 109 749 & 79\\
+ & 12.5 & $+0.081\%$ & 103 353 & 78\\
+ & 15 & $+0.139\%$ & 102 294 & 77\\
+\midrule
+\multirow{5}{*}{$N$} & 10 & $+0.184\%$ & 102 223 & 85\\
+ & 15 & $-0.093\%$ & 115 231 & 86\\
+ & \textbf{20（基准）} & 0 & 109 749 & 79\\
+ & 25 & $-0.005\%$ & 111 396 & 83\\
+ & 30 & $-0.009\%$ & 106 405 & 80\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection*{附录 C\quad 支撑材料文件清单}
+
+\begin{table}[!htbp]\centering\small
+\setlength{\tabcolsep}{5pt}\small
+\begin{tabular}{@{}l p{0.52\textwidth} l@{}}
+\toprule
+文件 & 说明 & 备注\\
+\midrule
+\texttt{code/config.py}   & 常量、路径与时间约定 & \\
+\texttt{code/data\_io.py}  & 附件读取、预报对齐插值、result 写出 & \\
+\texttt{code/optlib.py}   & 优化内核：确定性 LP、两阶段随机规划、调整阶段 LP、实时追索规则 & \\
+\texttt{code/forecast.py} & 负载/光伏预测器、情景生成、分割验证 & \\
+\texttt{code/p1.py}\,$\sim$\,\texttt{p4.py} & 四问求解主程序 & \\
+\texttt{code/figures.py}, \texttt{figstyle.py} & 全部插图生成 & \\
+\texttt{code/verify.py}   & result 文件结构与物理约束校验 & \\
+\texttt{code/calibrate.py} & 问题三融合权重 $\alpha$ 与负载更新系数 $\beta$ 的标定（第~\ref{sec:calib} 节） & \\
+\texttt{code/ablation.py} & 问题三信息源消融（第~\ref{sec:abl} 节） & \\
+\texttt{code/sensitivity.py} & 比较期参数灵敏度扫描（第~\ref{sec:senspar} 节） & \\
+\texttt{code/p4\_stats.py} & 问题四电价形态分解、储能约束触界统计与放宽对照（第~\ref{sec:p4} 节） & \\
+\texttt{code/scen\_ablation.py} & 情景生成方式对照：整日重采样 vs 逐时段独立抽样 & \\
+\texttt{code/pack\_support.py} & 按本清单组装支撑材料并打包校验 & \\
+\texttt{results/*.xlsx}   & result1、result2、result3、result4-2、result4-3 & 5 个\\
+\texttt{figures/*.pdf}    & 论文插图 & 14 张\\
+\texttt{data\_cache/*.npz}, \texttt{*.json} & 各问的逐时段调度结果与汇总指标；\texttt{data.npz} 为附件 1--4 的读取缓存 & \\
+\texttt{附件5/} & 赛题附件 5 的 result 模板，供 \texttt{p1.py}--\texttt{p4.py} 写出结果 & 5 个\\
+\texttt{AI 工具使用详情.pdf} & AI 工具使用情况说明 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{运行方式}：在 \texttt{code/} 目录下依次执行
+
+\begin{center}\ttfamily\small
+python p1.py\ \ $\to$\ \ p2.py\ \ $\to$\ \ p3.py\ \ $\to$\ \ p4.py\ \ $\to$\ \ figures.py\ \ $\to$\ \ verify.py
+\end{center}
+
+\noindent 全流程约 6 分钟。另有五个可单独运行的脚本：\texttt{ablation.py} 复现问题三的信息源消融，\texttt{calibrate.py} 复现问题三 $\alpha$、$\beta$ 的标定，\texttt{sensitivity.py} 复现参数灵敏度扫描（7 进程并行约 5 分钟），\texttt{p4\_stats.py} 复现问题四的电价形态分解与储能约束放宽对照（约 25 秒），\texttt{scen\_ablation.py} 复现情景生成方式的对照实验（约 2 分钟）。依赖 numpy、scipy（HiGHS）、pandas、matplotlib、openpyxl。本包已附带附件 5 的 result 模板（\texttt{附件5/}）与附件 1--4 的读取缓存（\texttt{data\_cache/data.npz}），解压后无需另备赛题附件，即可在 \texttt{code/} 下按上述顺序运行，并可单独运行 \texttt{calibrate.py} 与 \texttt{p4\_stats.py}；若删除 \texttt{data\_cache/} 改为从原始附件重新读取，需先将环境变量 \texttt{CUMCM\_ATTACH} 设为赛题附件所在目录。
+
+\clearpage
+\subsection*{附录 D\quad 核心源代码}
+
+\lstinputlisting[language=Python,caption={config.py\quad 常量与时间约定}]{../code/config.py}
+\lstinputlisting[language=Python,caption={data\_io.py\quad 数据读取、预报对齐与结果写出}]{../code/data_io.py}
+\lstinputlisting[language=Python,caption={optlib.py\quad 优化内核}]{../code/optlib.py}
+\lstinputlisting[language=Python,caption={forecast.py\quad 预测与情景生成}]{../code/forecast.py}
+\lstinputlisting[language=Python,caption={p1.py\quad 问题一}]{../code/p1.py}
+\lstinputlisting[language=Python,caption={p2.py\quad 问题二}]{../code/p2.py}
+\lstinputlisting[language=Python,caption={p3.py\quad 问题三}]{../code/p3.py}
+\lstinputlisting[language=Python,caption={p4.py\quad 问题四}]{../code/p4.py}
+\lstinputlisting[language=Python,caption={verify.py\quad 结果校验}]{../code/verify.py}
+\lstinputlisting[language=Python,caption={calibrate.py\quad 问题三参数标定}]{../code/calibrate.py}
+\lstinputlisting[language=Python,caption={ablation.py\quad 问题三信息源消融}]{../code/ablation.py}
+\lstinputlisting[language=Python,caption={sensitivity.py\quad 参数灵敏度扫描}]{../code/sensitivity.py}
+\lstinputlisting[language=Python,caption={p4\_stats.py\quad 问题四派生统计}]{../code/p4_stats.py}
+\lstinputlisting[language=Python,caption={scen\_ablation.py\quad 情景生成方式对照}]{../code/scen_ablation.py}
+\lstinputlisting[language=Python,caption={pack\_support.py\quad 支撑材料组装与打包}]{../code/pack_support.py}
+\lstinputlisting[language=Python,caption={figstyle.py\quad 插图视觉系统}]{../code/figstyle.py}
+\lstinputlisting[language=Python,caption={figures.py\quad 插图生成}]{../code/figures.py}
+
+\end{document}
